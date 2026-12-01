@@ -27,7 +27,7 @@
                 color: var(--ink);
             }
             header {
-                background: linear-gradient(120deg, #263779, #5b74d2);
+                background: linear-gradient(120deg, rgba(38, 55, 121, 0.68), rgba(91, 116, 210, 0.55)), url("figures/pomme_sur_table.jpg") center 35% / cover;
                 color: #fff;
                 padding: 56px 20px;
                 display: flex; /* Flexbox to align items horizontally */
@@ -131,6 +131,31 @@
             .page[hidden] {
                 display: none;
             }
+            .home-figures {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 24px;
+                margin-top: 36px;
+            }
+            .home-figures figure {
+                margin: 0;
+                padding: 16px;
+                border: 1px solid rgba(83, 109, 202, 0.14);
+                border-radius: 14px;
+                background: linear-gradient(180deg, #f8faff, #fff);
+            }
+            .home-figures img {
+                display: block;
+                width: 100%;
+                height: 220px;
+                object-fit: contain;
+            }
+            .home-figures figcaption {
+                margin-top: 12px;
+                color: var(--muted);
+                font-weight: 600;
+                text-align: center;
+            }
             footer {
                 text-align: center;
                 padding: 22px 0;
@@ -141,6 +166,11 @@
             footer p {
                 margin: 0;
                 color: #cbd4f5;
+            }
+            @media (max-width: 800px) {
+                .home-figures {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                }
             }
             @media (max-width: 600px) {
                 header {
@@ -159,13 +189,16 @@
                     width: min(100% - 24px, 980px);
                     margin: 24px auto;
                 }
+                .home-figures {
+                    grid-template-columns: 1fr;
+                }
             }
         </style>
     </head>
 <body>
 
     <header>
-        <img src="photo_simon_mataigne_revue.jpg" alt="Profile Photo">
+        <img src="figures/photo_simon_mataigne_revue.jpg" alt="Profile Photo">
         <div>
             <h1>Simon Mataigne</h1>
             <p>FNRS PhD Research Fellow - <a href="https://scholar.google.com/citations?user=EYwAhloAAAAJ&hl=en">Scholar</a> </p>
@@ -176,7 +209,7 @@
     <nav aria-label="Main navigation">
         <button type="button" class="active" data-section="home">About Me</button>
         <button type="button" data-section="research">Publications</button>
-        <button type="button" data-section="conferences">Travels</button>
+        <button type="button" data-section="conferences">Research activities</button>
         <button type="button" data-section="teaching">Other activities</button>
         <button type="button" data-section="awards">Grants</button>
         <button type="button" data-section="contact">Contact</button>
@@ -185,10 +218,28 @@
     <div class="container">
         <section id="home" class="page">
             <h2>About Me</h2>
-            <p> Welcome to my webpage! I am a passionate researcher in applied mathematics. I graduated as an engineer in applied mathematics from UCLouvain, Belgium, in 2023. I am currently a PhD student at the same university. My work is supervised by <a href="https://sites.uclouvain.be/absil/">Pierre-Antoine Absil</a> (UCLouvain) and <a href="https://www.ninamiolane.com/">Nina Miolane</a> (UC Santa Barbara). My work is funded by the Fonds de la Recherche Scientifique - F.R.S.-FNRS.</p>
-            <p> My research interests are about matrix manifolds, numerical linear algebra and optimization. I am particularly interested in computational and theoretical questions regarding the Riemannian logarithm on the Stiefel manifold and eigenvalue problems of normal matrices. </p>
+            <p> Welcome to my webpage! I am a passionate researcher in applied mathematics and I graduated as an engineer in applied mathematics from UCLouvain, Belgium, in 2023. Since October 2023, I am a PhD student at the same university. My work is supervised by <a href="https://sites.uclouvain.be/absil/">Pierre-Antoine Absil</a> (UCLouvain) and <a href="https://www.ninamiolane.com/">Nina Miolane</a> (UC Santa Barbara). My work is funded by the Fonds de la Recherche Scientifique - F.R.S.-FNRS.</p>
+
+            <p> My research topics focus on matrix manifolds, numerical linear algebra and optimization. I am particularly interested in computational and theoretical questions regarding the Riemannian logarithm on the Stiefel manifold and eigenvalue problems of normal matrices. </p>
                 
             <p> I am a member of the Society for Industrial and Applied Mathematics (SIAM) and the International Linear Algebra Society (ILAS). </p>
+
+            <div class="home-figures" role="group" aria-label="Research illustrations">
+                <figure>
+                    <img src="figures/AssemblePlots2.svg" alt="Eigenvalue decomposition of normal matrices">
+                    <figcaption>Eigenvalue decomposition of normal matrices</figcaption>
+                </figure>
+                
+                <figure>
+                    <img src="figures/exp_log_figure_new.svg" alt="Illustration of the exponential and logarithm maps">
+                    <figcaption>Exponential and logarithm maps</figcaption>
+                </figure>
+                <figure>
+                    <img src="figures/blue_marble.svg" alt="A blue and white image of Earth">
+                    <figcaption>The Riemannian barycenter</figcaption>
+                </figure>
+                
+            </div>
         </section>
 
         <section id="research" class="page" hidden>
@@ -262,18 +313,18 @@
             <h2>Reviews</h2>
             I have served as a reviewer for the following journals and conferences:
             <ul>
-                <li> SIAM Journal on Matrix Analysis and Applications (SIMAX)</li>
-                <li> SIAM Journal on Optimization (SIOPT)</li>
-                <li> Foundations of Computational Mathematics (FOCM)</li>
-                <li> BIT Numerical Mathematics</li>
-                <li> Electronic Journal of Linear Algebra (ELA)</li>
-                <li> Journal of Scientific Computing</li>
-                <li> Numerical Algorithms</li>
-                <li> Computational Optimization and Applications (COAP)</li>
-                <li> Information Geometry</li>
-                <li> Journal of Mathematical Analysis and Applications</li>
-                <li> Advances in Neural Information Processing Systems (NeurIPS)</li>
-                <li> IEEE Transactions on Signal Processing</li>
+                <li> <a href="https://epubs.siam.org/journal/sjmael">SIAM Journal on Matrix Analysis and Applications (SIMAX)</a></li>
+                <li> <a href="https://epubs.siam.org/journal/sjope8">SIAM Journal on Optimization (SIOPT)</a></li>
+                <li> <a href="https://link.springer.com/journal/10208">Foundations of Computational Mathematics (FOCM)</a></li>
+                <li> <a href="https://link.springer.com/journal/10543">BIT Numerical Mathematics</a></li>
+                <li> <a href="https://journals.uwyo.edu/index.php/ela">Electronic Journal of Linear Algebra (ELA)</a></li>
+                <li> <a href="https://link.springer.com/journal/10915">Journal of Scientific Computing</a></li>
+                <li> <a href="https://link.springer.com/journal/11075">Numerical Algorithms</a></li>
+                <li> <a href="https://link.springer.com/journal/10589">Computational Optimization and Applications (COAP)</a></li>
+                <li> <a href="https://link.springer.com/journal/41884">Information Geometry</a></li>
+                <li> <a href="https://www.sciencedirect.com/journal/journal-of-mathematical-analysis-and-applications">Journal of Mathematical Analysis and Applications</a></li>
+                <li> <a href="https://neurips.cc/">Advances in Neural Information Processing Systems (NeurIPS)</a></li>
+                <li> <a href="https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=78">IEEE Transactions on Signal Processing</a></li>
             </ul>
 
         </section>
