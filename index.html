@@ -156,6 +156,31 @@
                 font-weight: 600;
                 text-align: center;
             }
+            .oberwolfach-gallery {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 24px;
+                margin-top: 48px;
+            }
+            .oberwolfach-gallery figure {
+                margin: 0;
+                overflow: hidden;
+                border: 1px solid rgba(83, 109, 202, 0.14);
+                border-radius: 14px;
+                background: #f8faff;
+            }
+            .oberwolfach-gallery img {
+                display: block;
+                width: 100%;
+                aspect-ratio: 4 / 3;
+                object-fit: cover;
+            }
+            .oberwolfach-gallery figcaption {
+                padding: 12px 16px;
+                color: var(--muted);
+                font-weight: 600;
+                text-align: center;
+            }
             footer {
                 text-align: center;
                 padding: 22px 0;
@@ -192,6 +217,9 @@
                 .home-figures {
                     grid-template-columns: 1fr;
                 }
+                .oberwolfach-gallery {
+                    grid-template-columns: 1fr;
+                }
             }
         </style>
     </head>
@@ -218,35 +246,39 @@
     <div class="container">
         <section id="home" class="page">
             <h2>About Me</h2>
-            <p> Welcome to my webpage! I am a passionate researcher in applied mathematics and I graduated as an engineer in applied mathematics from UCLouvain, Belgium, in 2023. Since October 2023, I am a PhD student at the same university. My work is supervised by <a href="https://sites.uclouvain.be/absil/">Pierre-Antoine Absil</a> (UCLouvain) and <a href="https://www.ninamiolane.com/">Nina Miolane</a> (UC Santa Barbara). My work is funded by the Fonds de la Recherche Scientifique - F.R.S.-FNRS.</p>
-
-            <p> My research topics focus on matrix manifolds, numerical linear algebra and optimization. I am particularly interested in computational and theoretical questions regarding the Riemannian logarithm on the Stiefel manifold and eigenvalue problems of normal matrices. </p>
+            <p> Welcome to my webpage! I am a passionate researcher in applied mathematics. My research topics focus on matrix manifolds, numerical linear algebra and optimization. I am particularly involved in computational and theoretical questions regarding the Riemannian logarithm on the Stiefel manifold and eigenvalue problems. More generally, I am interested in all aspects of Scientific Computing.</p>
                 
+            <p>I graduated as a Mathematical Engineer from UCLouvain, Belgium, in 2023. Since October 2023, I am a PhD student at the same university. My work is supervised by <a href="https://sites.uclouvain.be/absil/">Pierre-Antoine Absil</a> (UCLouvain) and <a href="https://www.ninamiolane.com/">Nina Miolane</a> (UC Santa Barbara), and I am funded by the Fonds de la Recherche Scientifique - F.R.S.-FNRS.</p>
+
             <p> I am a member of the Society for Industrial and Applied Mathematics (SIAM) and the International Linear Algebra Society (ILAS). </p>
 
             <div class="home-figures" role="group" aria-label="Research illustrations">
                 <figure>
                     <img src="figures/AssemblePlots2.svg" alt="Eigenvalue decomposition of normal matrices">
-                    <figcaption>Eigenvalue decomposition of normal matrices</figcaption>
+                    <img src="figures/quotient_picture.svg" alt="Quotient geometry">
+                    <figcaption>Eigenvalue decompositions of normal and skew-symmetric matrices using geometry</figcaption>
                 </figure>
                 
                 <figure>
                     <img src="figures/exp_log_figure_new.svg" alt="Riemannian exponential and logarithm">
                     <img src="figures/blue_marble.svg" alt="Riemannian barycenter">
-                    <figcaption> Riemannian exponential and logarithm </figcaption>
+                    <figcaption> Computing the Riemannian exponential and logarithm </figcaption>
                 </figure>
                 <figure>
                     <img src="figures/wave2Dbis.gif" alt="wave propagation">
                     <img src="figures/transport2Dbis.gif" alt="transport">
-                    <figcaption>Conservative dynamical systems</figcaption>
+                    <figcaption>Structure-preserving simulation of conservative dynamical systems</figcaption>
                 </figure>
                 
             </div>
+
         </section>
 
         <section id="research" class="page" hidden>
+            Find below a list of my publications, including preprints, journal papers and conference papers. You can also find my publications on <a href="https://scholar.google.com/citations?user=EYwAhloAAAAJ&hl=en">Google Scholar</a>.
             <h2> Preprints</h2>
             <ul>
+                <li> Mataigne, S., <a href="https://arxiv.org/abs/2612.11446">Computing invariant subspaces of skew-symmetric matrices with Riemannian optimization</a>, preprint, arxiv (2026) </li>
                 <li> Mataigne, S., Absil, P.-A., <a href="https://arxiv.org/abs/2605.26317">A Jacobi-like algorithm for normal matrices by the skew-symmetric part</a>, preprint, arxiv (2026) </li>
                 <li> Kressner, D., Mataigne, S., <a href="https://arxiv.org/abs/2608.12153">Halving the size of skew-symmetric eigenvalue problems via the polar decomposition</a>, preprint, arxiv (2026) </li>
                 
@@ -301,6 +333,19 @@
                 <li> <a href="https://scoop.iwr.uni-heidelberg.de/events/2023_eucco/">EUCCO 2023</a> - 6th European Conference on Computational Optimization - 25-27 September 2023 - Heidelberg, Germany - talk.</li>
                 <li> <a href="https://conference-gsi.org/">GSI 2023</a> - 6th International Conference on Geometric Science of Information - 30-1 September 2023 - St-Malo, France - poster.</li>
             </ul>
+
+            <h2>Some pictures from seminars</h2>
+            <div class="oberwolfach-gallery" role="group" aria-label="Oberwolfach in summer and winter">
+                <figure>
+                    <img src="figures/oberwolfach_winter.jpeg" alt="Oberwolfach in winter" loading="lazy">
+                    <figcaption>Oberwolfach, Winter 2025</figcaption>
+                </figure>
+                <figure>
+                    <img src="figures/oberwolfach_summer.JPG" alt="Oberwolfach in summer" loading="lazy">
+                    <figcaption>Oberwolfach, Summer 2026</figcaption>
+                </figure>
+                
+            </div>
         </section>
         <section id="teaching" class="page" hidden>
             <h2>Teaching</h2>
