@@ -334,6 +334,64 @@
                 border-color: rgba(83, 109, 202, 0.35);
                 box-shadow: 0 8px 18px rgba(39, 57, 118, 0.1);
             }
+            .publications-intro {
+                max-width: 760px;
+                margin: 0 0 18px;
+                color: var(--muted);
+            }
+            .publication-list {
+                display: grid;
+                gap: 6px;
+                list-style: none;
+                margin: 0 0 26px;
+                padding: 0;
+            }
+            .publication-list:last-child {
+                margin-bottom: 0;
+            }
+            .publication-list li {
+                position: relative;
+                margin: 0;
+                padding: 10px 66px 10px 14px;
+                border: 1px solid rgba(83, 109, 202, 0.14);
+                border-radius: 8px;
+                background: linear-gradient(180deg, #fafbff, #fff);
+                line-height: 1.35;
+                transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            }
+            .publication-list li:hover {
+                transform: translateY(-1px);
+                border-color: rgba(83, 109, 202, 0.32);
+                box-shadow: 0 5px 14px rgba(39, 57, 118, 0.08);
+            }
+            .publication-list li a {
+                font-weight: 700;
+            }
+            .publication-year {
+                position: absolute;
+                top: 9px;
+                right: 12px;
+                min-width: 44px;
+                padding: 2px 7px;
+                border-radius: 999px;
+                background: rgba(83, 109, 202, 0.1);
+                color: var(--primary-dark);
+                font-size: 0.78rem;
+                font-weight: 800;
+                text-align: center;
+            }
+            .publication-authors {
+                display: block;
+                margin-bottom: 1px;
+                color: var(--muted);
+                font-size: 0.86rem;
+            }
+            .publication-venue {
+                display: block;
+                margin-top: 3px;
+                color: var(--muted);
+                font-size: 0.86rem;
+            }
             footer {
                 text-align: center;
                 padding: 22px 0;
@@ -381,6 +439,14 @@
                 }
                 .review-list {
                     grid-template-columns: 1fr;
+                }
+                .publication-list li {
+                    padding: 12px;
+                }
+                .publication-year {
+                    position: static;
+                    display: inline-block;
+                    margin-bottom: 8px;
                 }
             }
         </style>
@@ -437,28 +503,90 @@
         </section>
 
         <section id="research" class="page" hidden>
-            Find below a list of my publications, including preprints, journal papers and conference papers. You can also find my publications on <a href="https://scholar.google.com/citations?user=EYwAhloAAAAJ&hl=en">Google Scholar</a>.
-            <h2> Preprints</h2>
-            <ul>
-                <li> Mataigne, S., <a href="https://arxiv.org/abs/2612.11446">Computing invariant subspaces of skew-symmetric matrices with Riemannian optimization</a>, preprint, arxiv (2026) </li>
-                <li> Mataigne, S., Absil, P.-A., <a href="https://arxiv.org/abs/2605.26317">A Jacobi-like algorithm for normal matrices by the skew-symmetric part</a>, preprint, arxiv (2026) </li>
-                <li> Kressner, D., Mataigne, S., <a href="https://arxiv.org/abs/2608.12153">Halving the size of skew-symmetric eigenvalue problems via the polar decomposition</a>, preprint, arxiv (2026) </li>
-                
+            <p class="publications-intro">Below is a list of my publications, including preprints, journal papers and conference papers. You can also find my work on <a href="https://scholar.google.com/citations?user=EYwAhloAAAAJ&hl=en">Google Scholar</a>.</p>
+
+            <h2>Preprints</h2>
+            <ul class="publication-list">
+                <li>
+                    <span class="publication-year">2026</span>
+                    <span class="publication-authors">Mataigne, S.</span>
+                    <a href="https://arxiv.org/abs/2612.11446">Computing invariant subspaces of skew-symmetric matrices with Riemannian optimization</a>
+                    <span class="publication-venue">Preprint · arXiv</span>
+                </li>
+                <li>
+                    <span class="publication-year">2026</span>
+                    <span class="publication-authors">Mataigne, S., Absil, P.-A.</span>
+                    <a href="https://arxiv.org/abs/2605.26317">A Jacobi-like algorithm for normal matrices by the skew-symmetric part</a>
+                    <span class="publication-venue">Preprint · arXiv</span>
+                </li>
+                <li>
+                    <span class="publication-year">2026</span>
+                    <span class="publication-authors">Kressner, D., Mataigne, S.</span>
+                    <a href="https://arxiv.org/abs/2608.12153">Halving the size of skew-symmetric eigenvalue problems via the polar decomposition</a>
+                    <span class="publication-venue">Preprint · arXiv</span>
+                </li>
             </ul>
-            <h2> Journal papers </h2>
-            <ul>
-                <li> Stoye, J., Mataigne, S., Absil, P.-A., Zimmermann, R., <a href="https://doi.org/10.1007/s10543-026-01141-9">Shortest geodesic loops, sectional curvature, and injectivity radius of the Stiefel manifold</a>, BIT Numerical Mathematics, 66, 42 (2026).  <a href="https://arxiv.org/abs/2511.01563"> preprint version</a> </li>
-                <li> Mataigne, S., Gallivan, Kyle A., <a href="https://doi.org/10.13001/ela.2026.9957">The eigenvalue decomposition of normal matrices by the skew-symmetric part</a>, Electronic Journal of Linear Algebra, 42, 349-386 (2026). <a href="https://arxiv.org/abs/2410.12421"> preprint version</a> </li>
-                <li> Mataigne, S., Absil, P.-A., Miolane, N., <a href="https://doi.org/10.1016/j.laa.2025.10.003">Bounds on the geodesic distances on the Stiefel manifold for a family of Riemannian metrics</a>, Linear Algebra and its Applications, 730, 1-34 (2026). <a href="https://arxiv.org/abs/2408.07072"> preprint version</a> </li>
-                <li> Absil, P.-A., Mataigne, S., <a href="https://doi.org/10.1137/24M1644808">The Ultimate Upper Bound on the Injectivity Radius of the Stiefel Manifold</a>, SIAM Journal on Matrix Analysis and Applications, 46(2), 1145-1167 (2025). <a href="https://arxiv.org/abs/2403.02079 "> preprint version</a> </li>
-                <li> Mataigne, S., Zimmermann, R., Miolane, N., <a href="https://doi.org/10.1137/24M1647801">An Efficient Algorithm for the Riemannian Logarithm on the Stiefel Manifold for a Family of Riemannian Metrics</a>, SIAM Journal on Matrix Analysis and Applications, 46(2), 879-905 (2025). <a href="https://arxiv.org/abs/2403.11730 "> preprint version</a> </li>
+
+            <h2>Journal papers</h2>
+            <ul class="publication-list">
+                <li>
+                    <span class="publication-year">2026</span>
+                    <span class="publication-authors">Stoye, J., Mataigne, S., Absil, P.-A., Zimmermann, R.</span>
+                    <a href="https://doi.org/10.1007/s10543-026-01141-9">Shortest geodesic loops, sectional curvature, and injectivity radius of the Stiefel manifold</a>
+                    <span class="publication-venue">BIT Numerical Mathematics, 66, 42 · <a href="https://arxiv.org/abs/2511.01563">Preprint</a></span>
+                </li>
+                <li>
+                    <span class="publication-year">2026</span>
+                    <span class="publication-authors">Mataigne, S., Gallivan, Kyle A.</span>
+                    <a href="https://doi.org/10.13001/ela.2026.9957">The eigenvalue decomposition of normal matrices by the skew-symmetric part</a>
+                    <span class="publication-venue">Electronic Journal of Linear Algebra, 42, 349-386 · <a href="https://arxiv.org/abs/2410.12421">Preprint</a></span>
+                </li>
+                <li>
+                    <span class="publication-year">2026</span>
+                    <span class="publication-authors">Mataigne, S., Absil, P.-A., Miolane, N.</span>
+                    <a href="https://doi.org/10.1016/j.laa.2025.10.003">Bounds on the geodesic distances on the Stiefel manifold for a family of Riemannian metrics</a>
+                    <span class="publication-venue">Linear Algebra and its Applications, 730, 1-34 · <a href="https://arxiv.org/abs/2408.07072">Preprint</a></span>
+                </li>
+                <li>
+                    <span class="publication-year">2025</span>
+                    <span class="publication-authors">Absil, P.-A., Mataigne, S.</span>
+                    <a href="https://doi.org/10.1137/24M1644808">The Ultimate Upper Bound on the Injectivity Radius of the Stiefel Manifold</a>
+                    <span class="publication-venue">SIAM Journal on Matrix Analysis and Applications, 46(2), 1145-1167 · <a href="https://arxiv.org/abs/2403.02079">Preprint</a></span>
+                </li>
+                <li>
+                    <span class="publication-year">2025</span>
+                    <span class="publication-authors">Mataigne, S., Zimmermann, R., Miolane, N.</span>
+                    <a href="https://doi.org/10.1137/24M1647801">An Efficient Algorithm for the Riemannian Logarithm on the Stiefel Manifold for a Family of Riemannian Metrics</a>
+                    <span class="publication-venue">SIAM Journal on Matrix Analysis and Applications, 46(2), 879-905 · <a href="https://arxiv.org/abs/2403.11730">Preprint</a></span>
+                </li>
             </ul>
-            <h2> Conference papers </h2>
-            <ul>
-                <li> Mathe, J., Myers, A., Mataigne, S., Miolane, N., <a href="https://arxiv.org/abs/2605.07270">bispectrum: Selective G-Bispectra Made Practical</a>, preprint, to appear in Advances in Neural Information Processing Systems (NeurIPS) (2026) </li>
-                <li> Goyens, F., Mataigne, S., Absil, P.-A., <a href="https://doi.org/10.1109/CONTROLO67943.2026.11771545">The sketched landing method for large-scale optimization under orthogonality constraints</a>, 2026 17th APCA International Conference on Automatic Control and Soft Computing (CONTROLO), Coimbra, Portugal, 2026, pp. 1-6. <a href="https://arxiv.org/abs/2605.31505  "> preprint version</a> </li>
-                <li> Mataigne, S., Absil, P.-A., Miolane, N., <a href="https://doi.org/10.1007/978-3-032-03921-7_2">On the Approximation of the Riemannian Barycenter</a>, in Geometric Science of Information (GSI 2025), Lecture Notes in Computer Science, vol. 16034, Springer, pp. 12-21 (2026). <a href="https://arxiv.org/abs/2410.12421"> preprint version</a> </li>
-                <li> Mataigne, S., Mathe, J., Sanborn, S., Hillar, C., Miolane, N.,  <a href="https://doi.org/10.52202/079017-3674">The Selective G-Bispectrum and its Inversion: Applications to G-Invariant Networks</a>, Advances in Neural Information Processing Systems (NeurIPS), 37, 115682-115711 (2024). <a href="https://arxiv.org/abs/2407.07655"> preprint version</a> </li>
+
+            <h2>Conference papers</h2>
+            <ul class="publication-list">
+                <li>
+                    <span class="publication-year">2026</span>
+                    <span class="publication-authors">Mathe, J., Myers, A., Mataigne, S., Miolane, N.</span>
+                    <a href="https://arxiv.org/abs/2605.07270">bispectrum: Selective G-Bispectra Made Practical</a>
+                    <span class="publication-venue">Preprint · To appear in Advances in Neural Information Processing Systems (NeurIPS)</span>
+                </li>
+                <li>
+                    <span class="publication-year">2026</span>
+                    <span class="publication-authors">Goyens, F., Mataigne, S., Absil, P.-A.</span>
+                    <a href="https://doi.org/10.1109/CONTROLO67943.2026.11771545">The sketched landing method for large-scale optimization under orthogonality constraints</a>
+                    <span class="publication-venue">CONTROLO 2026 · Coimbra, Portugal, pp. 1-6 · <a href="https://arxiv.org/abs/2605.31505">Preprint</a></span>
+                </li>
+                <li>
+                    <span class="publication-year">2026</span>
+                    <span class="publication-authors">Mataigne, S., Absil, P.-A., Miolane, N.</span>
+                    <a href="https://doi.org/10.1007/978-3-032-03921-7_2">On the Approximation of the Riemannian Barycenter</a>
+                    <span class="publication-venue">Geometric Science of Information (GSI 2025), LNCS 16034, Springer, pp. 12-21 · <a href="https://arxiv.org/abs/2410.12421">Preprint</a></span>
+                </li>
+                <li>
+                    <span class="publication-year">2024</span>
+                    <span class="publication-authors">Mataigne, S., Mathe, J., Sanborn, S., Hillar, C., Miolane, N.</span>
+                    <a href="https://doi.org/10.52202/079017-3674">The Selective G-Bispectrum and its Inversion: Applications to G-Invariant Networks</a>
+                    <span class="publication-venue">Advances in Neural Information Processing Systems (NeurIPS), 37, 115682-115711 · <a href="https://arxiv.org/abs/2407.07655">Preprint</a></span>
+                </li>
             </ul>
         </section>
 
