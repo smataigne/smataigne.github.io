@@ -159,15 +159,12 @@
             .oberwolfach-gallery {
                 display: grid;
                 grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 24px;
-                margin-top: 48px;
+                gap: 20px;
+                margin-top: 30px;
             }
             .oberwolfach-gallery figure {
                 margin: 0;
                 overflow: hidden;
-                border: 1px solid rgba(83, 109, 202, 0.14);
-                border-radius: 14px;
-                background: #f8faff;
             }
             .oberwolfach-gallery img {
                 display: block;
@@ -176,10 +173,34 @@
                 object-fit: cover;
             }
             .oberwolfach-gallery figcaption {
-                padding: 12px 16px;
+                padding: 8px 0;
                 color: var(--muted);
-                font-weight: 600;
-                text-align: center;
+                font-size: 0.9rem;
+            }
+            .research-stays,
+            .talk-list {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+            }
+            .research-stays li,
+            .talk-list li {
+                margin: 0;
+                padding: 8px 0;
+                border-bottom: 1px solid rgba(83, 109, 202, 0.12);
+                line-height: 1.45;
+            }
+            .research-stays li:last-child,
+            .talk-list li:last-child {
+                border-bottom: 0;
+            }
+            .talk-year {
+                margin: 24px 0 4px;
+                color: var(--primary-dark);
+                font-size: 1.05rem;
+            }
+            .talk-year:first-of-type {
+                margin-top: 0;
             }
             .cv-grants {
                 display: grid;
@@ -268,17 +289,17 @@
             .activities-grid {
                 display: grid;
                 grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-                gap: 28px;
+                gap: 20px;
                 align-items: start;
             }
             .teaching-heading,
             .reviews-heading {
-                margin-bottom: 18px;
+                margin-bottom: 10px;
             }
             .institution {
-                margin: 0 0 14px;
+                margin: 0 0 8px;
                 color: var(--muted);
-                font-size: 0.95rem;
+                font-size: 0.88rem;
             }
             .teaching-list,
             .review-list {
@@ -288,30 +309,32 @@
             }
             .teaching-list {
                 display: grid;
-                gap: 12px;
+                gap: 6px;
             }
             .teaching-list li {
                 margin: 0;
-                padding: 16px 18px;
-                border: 1px solid rgba(83, 109, 202, 0.14);
-                border-left: 4px solid var(--primary);
-                border-radius: 12px;
-                background: linear-gradient(180deg, #f8faff, #fff);
+                padding: 7px 0;
+                border: 0;
+                border-bottom: 1px solid rgba(83, 109, 202, 0.12);
+                background: none;
+            }
+            .teaching-list li:last-child {
+                border-bottom: 0;
             }
             .teaching-course {
                 display: block;
-                line-height: 1.4;
+                line-height: 1.25;
             }
             .teaching-role {
                 display: inline-block;
-                margin-top: 6px;
+                margin-top: 2px;
                 color: var(--muted);
-                font-size: 0.9rem;
+                font-size: 0.82rem;
             }
             .review-list {
                 display: grid;
                 grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 10px;
+                gap: 6px;
             }
             .review-list li {
                 margin: 0;
@@ -319,20 +342,20 @@
             }
             .review-list a {
                 display: flex;
-                min-height: 72px;
                 align-items: center;
-                padding: 12px 14px;
-                border: 1px solid rgba(83, 109, 202, 0.14);
-                border-radius: 12px;
-                background: #f8faff;
-                line-height: 1.35;
+                min-height: 38px;
+                padding: 6px 0;
+                border: 0;
+                border-bottom: 1px solid rgba(83, 109, 202, 0.12);
+                background: none;
+                line-height: 1.25;
+                font-size: 0.88rem;
                 text-decoration: none;
-                transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+                transition: color 0.2s ease, transform 0.2s ease;
             }
             .review-list a:hover {
-                transform: translateY(-2px);
-                border-color: rgba(83, 109, 202, 0.35);
-                box-shadow: 0 8px 18px rgba(39, 57, 118, 0.1);
+                transform: translateY(-1px);
+                color: var(--primary);
             }
             .publications-intro {
                 max-width: 760px;
@@ -352,17 +375,18 @@
             .publication-list li {
                 position: relative;
                 margin: 0;
-                padding: 10px 66px 10px 14px;
-                border: 1px solid rgba(83, 109, 202, 0.14);
-                border-radius: 8px;
-                background: linear-gradient(180deg, #fafbff, #fff);
+                padding: 8px 66px 8px 0;
+                border: 0;
+                border-bottom: 1px solid rgba(83, 109, 202, 0.12);
+                background: none;
                 line-height: 1.35;
-                transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+                transition: transform 0.2s ease;
+            }
+            .publication-list li:last-child {
+                border-bottom: 0;
             }
             .publication-list li:hover {
                 transform: translateY(-1px);
-                border-color: rgba(83, 109, 202, 0.32);
-                box-shadow: 0 5px 14px rgba(39, 57, 118, 0.08);
             }
             .publication-list li a {
                 font-weight: 700;
@@ -441,7 +465,7 @@
                     grid-template-columns: 1fr;
                 }
                 .publication-list li {
-                    padding: 12px;
+                    padding: 8px 0;
                 }
                 .publication-year {
                     position: static;
@@ -591,38 +615,45 @@
         </section>
 
         <section id ="conferences" class="page" hidden>
-            <h2> Research stays </h2>
-                <ul>
-                    <li> Seminar at the Institute of Mathematics, Ecole polytechnique fédérale de Lausanne (EPFL) -  18-23 January 2026 - Lausanne, Switzerland.</li>
-                    <li>  Visiting PhD student at the University of California, Santa Barbara (UCSB) - October 2023 - February 2024 - Santa Barbara, CA. </li>
-                    <li> Visiting master's student at the Massachusetts Institute of Technology (MIT) - Summer 2022 - Cambridge, MA. </li>
-                </ul>
-            <h2> Conferences and talks </h2>
-            <ul>
-                <h3>2026</h3>
-                <li> <a href="https://controlo2026.apca.pt/">Controlo 2026</a> - 17th APCA International Conference on Automatic Control and Soft Computing - 9-11 September 2026 - Coimbra, Portugal - talk. </li>
-                <li> <a href="https://sites.uclouvain.be/socn/drupal/socn/node/533">SOCN Study Day 2026</a> - Systems, Optimization, Control and Networks Study Day - 7 September 2026 - Namur, Belgium - talk and poster.</li>
-                <li> <a>Peyresq 2026</a> - Ecole doctorale d'été en épistémologie - 3-7 August 2026 - Peyresq, France. </li>
-                <li> <a href ="https://www.mfo.de/www/activity/2630"> Workshop "Geometric Methods in Optimization and Numerical Analysis"</a> - 19-24 July 2026 - Oberwolfach, Germany - talk. </li>
-                <li> <a href="https://www.siam.org/conferences-events/siam-conferences/op26/">SIAM OP26</a> - SIAM Conference on Optimization - 2-5 June 2026 - Edinburgh, UK - talk. </li>
-                <li> <a href="https://ilas2026.math.vt.edu/index.html">ILAS 2026</a> - International Linear Algebra Society Conference - 18-22 May 2026 - Blacksburg, VA - talk. </li>
-                
-                <h3>2025</h3>
-                <li> <a href="https://www.mfo.de/www/activity/2550b">Mini-Workshop "Approximation of Manifold-Valued Functions"</a> - 7-12 December 2025 - Oberwolfach, Germany - talk. </li>
-                <li> <a href="https://conference-gsi.org/">GSI 2025</a> - 7th International Conference on Geometric Science of Information - 29-31 October 2025 - St-Malo, France - talk. </li>
-                <li> <a href="https://sites.uclouvain.be/socn/drupal/socn/node/453">SOCN Study Day 2025</a> - Systems, Optimization, Control and Networks Study Day - 26 September 2025 - Mons, Belgium - talk and poster.</li>
-                <li> <a href="https://enumath2025.eu/">ENUMATH 2025</a> - European Conference on Numerical Mathematics and Advanced Applications - 1-5 September 2025 - Heidelberg, Germany - talk. </li>
-                <li> <a href="https://sites.google.com/view/iccopt2025/home">ICCOPT 2025</a> - 2025 International Conference on Continuous Optimization - 19-24 July 2025 - Los Angeles, CA - talk. </li>
-                <h3>2024</h3>
-                <li> <a href="https://neurips.cc/">NeurIPS 2024</a> - 38th Annual Conference on Neural Information Processing Systems - 9-15 December 2024 - Vancouver, Canada - poster </li>
-                <li> <a href="https://sites.uclouvain.be/socn/drupal/socn/study-day-oct2024">SOCN Study Day 2024 </a>- Systems, Optimization, Control and Networks Study Day- 29 October 2024 - Louvain-la-Neuve, Belgium - talk and poster.</li>
-                <li> <a href="https://mtns2024.eng.cam.ac.uk">MTNS 2024 </a> -26th International Symposium on Mathematical Theory of Networks and Systems - 19-23 August 2024 - Cambridge, UK - talk.</li>
-                <li> <a href="https://www.siam.org/conferences-events/past-event-archive/la24/">SIAM LA24</a> - SIAM Conference on Applied Linear Algebra - 13-17 May 2024 - Paris, France - talk.</li>
-                <li> <a href="https://www.esat.kuleuven.be/stadius/E/DEEPK2024/">DEEPK2024</a> - International Workshop on Deep Learning and Kernel Machines - 7-8 March 2024 - Leuven, Belgium - poster. </li>
-                <h3>2023</h3>
-                <li> <a href="https://scoop.iwr.uni-heidelberg.de/events/2023_eucco/">EUCCO 2023</a> - 6th European Conference on Computational Optimization - 25-27 September 2023 - Heidelberg, Germany - talk.</li>
-                <li> <a href="https://conference-gsi.org/">GSI 2023</a> - 6th International Conference on Geometric Science of Information - 30-1 September 2023 - St-Malo, France - poster.</li>
+            <h2>Research stays</h2>
+            <ul class="research-stays">
+                <li>Seminar at the Institute of Mathematics, Ecole polytechnique fédérale de Lausanne (EPFL) - 18-23 January 2026 - Lausanne, Switzerland.</li>
+                <li>Visiting PhD student at the University of California, Santa Barbara (UCSB) - October 2023 - February 2024 - Santa Barbara, CA.</li>
+                <li>Visiting master's student at the Massachusetts Institute of Technology (MIT) - Summer 2022 - Cambridge, MA.</li>
             </ul>
+            <h2>Conferences and talks</h2>
+            <div class="talks-by-year">
+                <h3 class="talk-year">2026</h3>
+                <ul class="talk-list">
+                    <li><a href="https://controlo2026.apca.pt/">Controlo 2026</a> - 17th APCA International Conference on Automatic Control and Soft Computing - 9-11 September 2026 - Coimbra, Portugal - talk.</li>
+                    <li><a href="https://sites.uclouvain.be/socn/drupal/socn/node/533">SOCN Study Day 2026</a> - Systems, Optimization, Control and Networks Study Day - 7 September 2026 - Namur, Belgium - talk and poster.</li>
+                    <li><a>Peyresq 2026</a> - Ecole doctorale d'été en épistémologie - 3-7 August 2026 - Peyresq, France.</li>
+                    <li><a href="https://www.mfo.de/www/activity/2630">Workshop "Geometric Methods in Optimization and Numerical Analysis"</a> - 19-24 July 2026 - Oberwolfach, Germany - talk.</li>
+                    <li><a href="https://www.siam.org/conferences-events/siam-conferences/op26/">SIAM OP26</a> - SIAM Conference on Optimization - 2-5 June 2026 - Edinburgh, UK - talk.</li>
+                    <li><a href="https://ilas2026.math.vt.edu/index.html">ILAS 2026</a> - International Linear Algebra Society Conference - 18-22 May 2026 - Blacksburg, VA - talk.</li>
+                </ul>
+                <h3 class="talk-year">2025</h3>
+                <ul class="talk-list">
+                    <li><a href="https://www.mfo.de/www/activity/2550b">Mini-Workshop "Approximation of Manifold-Valued Functions"</a> - 7-12 December 2025 - Oberwolfach, Germany - talk.</li>
+                    <li><a href="https://conference-gsi.org/">GSI 2025</a> - 7th International Conference on Geometric Science of Information - 29-31 October 2025 - St-Malo, France - talk.</li>
+                    <li><a href="https://sites.uclouvain.be/socn/drupal/socn/node/453">SOCN Study Day 2025</a> - Systems, Optimization, Control and Networks Study Day - 26 September 2025 - Mons, Belgium - talk and poster.</li>
+                    <li><a href="https://enumath2025.eu/">ENUMATH 2025</a> - European Conference on Numerical Mathematics and Advanced Applications - 1-5 September 2025 - Heidelberg, Germany - talk.</li>
+                    <li><a href="https://sites.google.com/view/iccopt2025/home">ICCOPT 2025</a> - 2025 International Conference on Continuous Optimization - 19-24 July 2025 - Los Angeles, CA - talk.</li>
+                </ul>
+                <h3 class="talk-year">2024</h3>
+                <ul class="talk-list">
+                    <li><a href="https://neurips.cc/">NeurIPS 2024</a> - 38th Annual Conference on Neural Information Processing Systems - 9-15 December 2024 - Vancouver, Canada - poster.</li>
+                    <li><a href="https://sites.uclouvain.be/socn/drupal/socn/study-day-oct2024">SOCN Study Day 2024</a> - Systems, Optimization, Control and Networks Study Day - 29 October 2024 - Louvain-la-Neuve, Belgium - talk and poster.</li>
+                    <li><a href="https://mtns2024.eng.cam.ac.uk">MTNS 2024</a> - 26th International Symposium on Mathematical Theory of Networks and Systems - 19-23 August 2024 - Cambridge, UK - talk.</li>
+                    <li><a href="https://www.siam.org/conferences-events/past-event-archive/la24/">SIAM LA24</a> - SIAM Conference on Applied Linear Algebra - 13-17 May 2024 - Paris, France - talk.</li>
+                    <li><a href="https://www.esat.kuleuven.be/stadius/E/DEEPK2024/">DEEPK2024</a> - International Workshop on Deep Learning and Kernel Machines - 7-8 March 2024 - Leuven, Belgium - poster.</li>
+                </ul>
+                <h3 class="talk-year">2023</h3>
+                <ul class="talk-list">
+                    <li><a href="https://scoop.iwr.uni-heidelberg.de/events/2023_eucco/">EUCCO 2023</a> - 6th European Conference on Computational Optimization - 25-27 September 2023 - Heidelberg, Germany - talk.</li>
+                    <li><a href="https://conference-gsi.org/">GSI 2023</a> - 6th International Conference on Geometric Science of Information - 30-1 September 2023 - St-Malo, France - poster.</li>
+                </ul>
+            </div>
 
             <h2>Some pictures from seminars</h2>
             <div class="oberwolfach-gallery" role="group" aria-label="Oberwolfach in summer and winter">
