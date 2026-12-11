@@ -181,6 +181,159 @@
                 font-weight: 600;
                 text-align: center;
             }
+            .cv-grants {
+                display: grid;
+                grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+                gap: 28px;
+                align-items: start;
+            }
+            .cv-grants h2 {
+                margin-bottom: 18px;
+            }
+            .cv-list,
+            .grant-list {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+            }
+            .cv-list {
+                position: relative;
+            }
+            .cv-list::before {
+                content: "";
+                position: absolute;
+                top: 12px;
+                bottom: 12px;
+                left: 7px;
+                width: 2px;
+                border-radius: 999px;
+                background: linear-gradient(180deg, var(--primary), rgba(83, 109, 202, 0.15));
+            }
+            .cv-list li,
+            .grant-list li {
+                margin: 0;
+            }
+            .cv-list li {
+                position: relative;
+                padding: 0 0 24px 34px;
+            }
+            .cv-list li:last-child {
+                padding-bottom: 0;
+            }
+            .cv-list li::before {
+                content: "";
+                position: absolute;
+                top: 8px;
+                left: 2px;
+                width: 12px;
+                height: 12px;
+                border: 3px solid #fff;
+                border-radius: 50%;
+                background: var(--primary);
+                box-shadow: 0 0 0 2px rgba(83, 109, 202, 0.18);
+            }
+            .cv-period,
+            .grant-period {
+                display: inline-block;
+                margin-bottom: 5px;
+                color: var(--primary-dark);
+                font-size: 0.88rem;
+                font-weight: 800;
+                letter-spacing: 0.04em;
+                text-transform: uppercase;
+            }
+            .cv-entry strong,
+            .grant-entry strong {
+                display: block;
+                color: var(--ink);
+                line-height: 1.35;
+            }
+            .cv-entry span,
+            .grant-entry span {
+                display: block;
+                margin-top: 4px;
+                color: var(--muted);
+                line-height: 1.55;
+            }
+            .grant-list {
+                display: grid;
+                gap: 14px;
+            }
+            .grant-list li {
+                padding: 18px;
+                border: 1px solid rgba(83, 109, 202, 0.14);
+                border-radius: 14px;
+                background: linear-gradient(180deg, #f8faff, #fff);
+            }
+            .activities-grid {
+                display: grid;
+                grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+                gap: 28px;
+                align-items: start;
+            }
+            .teaching-heading,
+            .reviews-heading {
+                margin-bottom: 18px;
+            }
+            .institution {
+                margin: 0 0 14px;
+                color: var(--muted);
+                font-size: 0.95rem;
+            }
+            .teaching-list,
+            .review-list {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+            }
+            .teaching-list {
+                display: grid;
+                gap: 12px;
+            }
+            .teaching-list li {
+                margin: 0;
+                padding: 16px 18px;
+                border: 1px solid rgba(83, 109, 202, 0.14);
+                border-left: 4px solid var(--primary);
+                border-radius: 12px;
+                background: linear-gradient(180deg, #f8faff, #fff);
+            }
+            .teaching-course {
+                display: block;
+                line-height: 1.4;
+            }
+            .teaching-role {
+                display: inline-block;
+                margin-top: 6px;
+                color: var(--muted);
+                font-size: 0.9rem;
+            }
+            .review-list {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+            .review-list li {
+                margin: 0;
+                min-width: 0;
+            }
+            .review-list a {
+                display: flex;
+                min-height: 72px;
+                align-items: center;
+                padding: 12px 14px;
+                border: 1px solid rgba(83, 109, 202, 0.14);
+                border-radius: 12px;
+                background: #f8faff;
+                line-height: 1.35;
+                text-decoration: none;
+                transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            }
+            .review-list a:hover {
+                transform: translateY(-2px);
+                border-color: rgba(83, 109, 202, 0.35);
+                box-shadow: 0 8px 18px rgba(39, 57, 118, 0.1);
+            }
             footer {
                 text-align: center;
                 padding: 22px 0;
@@ -195,6 +348,12 @@
             @media (max-width: 800px) {
                 .home-figures {
                     grid-template-columns: repeat(2, minmax(0, 1fr));
+                }
+                .cv-grants {
+                    grid-template-columns: 1fr;
+                }
+                .activities-grid {
+                    grid-template-columns: 1fr;
                 }
             }
             @media (max-width: 600px) {
@@ -220,6 +379,9 @@
                 .oberwolfach-gallery {
                     grid-template-columns: 1fr;
                 }
+                .review-list {
+                    grid-template-columns: 1fr;
+                }
             }
         </style>
     </head>
@@ -239,7 +401,7 @@
         <button type="button" data-section="research">Publications</button>
         <button type="button" data-section="conferences">Research activities</button>
         <button type="button" data-section="teaching">Other activities</button>
-        <button type="button" data-section="awards">Grants</button>
+        <button type="button" data-section="awards">Academic CV & Grants</button>
         <button type="button" data-section="contact">Contact</button>
     </nav>
 
@@ -303,9 +465,9 @@
         <section id ="conferences" class="page" hidden>
             <h2> Research stays </h2>
                 <ul>
-                    <li> Seminar at the Institute of Mathematics, EPFL -  18-23 January 2026 - Lausanne, Switzerland.</li>
-                    <li>  Visiting PhD student at the University of California, Santa Barbara - October 2023 - February 2024 - Santa Barbara, CA. </li>
-                    <li> Visiting master's student at the Massachusetts Institute of Technology - Summer 2022 - Cambridge, MA. </li>
+                    <li> Seminar at the Institute of Mathematics, Ecole polytechnique fédérale de Lausanne (EPFL) -  18-23 January 2026 - Lausanne, Switzerland.</li>
+                    <li>  Visiting PhD student at the University of California, Santa Barbara (UCSB) - October 2023 - February 2024 - Santa Barbara, CA. </li>
+                    <li> Visiting master's student at the Massachusetts Institute of Technology (MIT) - Summer 2022 - Cambridge, MA. </li>
                 </ul>
             <h2> Conferences and talks </h2>
             <ul>
@@ -348,41 +510,116 @@
             </div>
         </section>
         <section id="teaching" class="page" hidden>
-            <h2>Teaching</h2>
-            <h3>UCLouvain - Ecole Polytechnique de Louvain (EPL)</h3>
-            <ul>
-                <li> <a href="https://uclouvain.be/en-cours-2024-linma1315">LINMA1315: Compléments d'analyse</a>, teaching assitant, 2024-today.</li>
-                <li> <a href ="https://uclouvain.be/en-cours-2025-linma2380">LINMA2380: Matrix Computations</a>, teaching assistant, 2025. </li>
-                <li> <a href="https://uclouvain.be/cours-2024-linma2361">LINMA2361: Nonlinear dynamical systems</a>, teaching assitant, 2024. </li>
-                <li> <a href="https://uclouvain.be/en-cours-2024-lepl1103">LEPL1103: Equations aux dérivées partielles et analyse complexe</a>, teaching assitant, 2024-2025.</li>
-                <li> <a href="https://uclouvain.be/en-cours-2023-linma2491">LINMA2491: Operational research</a>, teaching assitant, 2024.</li>
-            </ul>
-            <h2>Reviews</h2>
-            I have served as a reviewer for the following journals and conferences:
-            <ul>
-                <li> <a href="https://epubs.siam.org/journal/sjmael">SIAM Journal on Matrix Analysis and Applications (SIMAX)</a></li>
-                <li> <a href="https://epubs.siam.org/journal/sjope8">SIAM Journal on Optimization (SIOPT)</a></li>
-                <li> <a href="https://link.springer.com/journal/10208">Foundations of Computational Mathematics (FOCM)</a></li>
-                <li> <a href="https://link.springer.com/journal/10543">BIT Numerical Mathematics</a></li>
-                <li> <a href="https://journals.uwyo.edu/index.php/ela">Electronic Journal of Linear Algebra (ELA)</a></li>
-                <li> <a href="https://link.springer.com/journal/10915">Journal of Scientific Computing</a></li>
-                <li> <a href="https://link.springer.com/journal/11075">Numerical Algorithms</a></li>
-                <li> <a href="https://link.springer.com/journal/10589">Computational Optimization and Applications (COAP)</a></li>
-                <li> <a href="https://link.springer.com/journal/41884">Information Geometry</a></li>
-                <li> <a href="https://www.sciencedirect.com/journal/journal-of-mathematical-analysis-and-applications">Journal of Mathematical Analysis and Applications</a></li>
-                <li> <a href="https://neurips.cc/">Advances in Neural Information Processing Systems (NeurIPS)</a></li>
-                <li> <a href="https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=78">IEEE Transactions on Signal Processing</a></li>
-            </ul>
-
+            <div class="activities-grid">
+                <div>
+                    <h2 class="teaching-heading">Teaching</h2>
+                    <p class="institution">UCLouvain - Ecole Polytechnique de Louvain (EPL)</p>
+                    <ul class="teaching-list">
+                        <li>
+                            <a class="teaching-course" href="https://uclouvain.be/en-cours-2024-linma1315">LINMA1315: Compléments d'analyse</a>
+                            <span class="teaching-role">Teaching assistant · 2024-present</span>
+                        </li>
+                        <li>
+                            <a class="teaching-course" href="https://uclouvain.be/en-cours-2025-linma2380">LINMA2380: Matrix Computations</a>
+                            <span class="teaching-role">Teaching assistant · 2025</span>
+                        </li>
+                        <li>
+                            <a class="teaching-course" href="https://uclouvain.be/cours-2024-linma2361">LINMA2361: Nonlinear dynamical systems</a>
+                            <span class="teaching-role">Teaching assistant · 2024</span>
+                        </li>
+                        <li>
+                            <a class="teaching-course" href="https://uclouvain.be/en-cours-2024-lepl1103">LEPL1103: Equations aux dérivées partielles et analyse complexe</a>
+                            <span class="teaching-role">Teaching assistant · 2024-2025</span>
+                        </li>
+                        <li>
+                            <a class="teaching-course" href="https://uclouvain.be/en-cours-2023-linma2491">LINMA2491: Operational research</a>
+                            <span class="teaching-role">Teaching assistant · 2024</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="reviews-heading">Reviews</h2>
+                    <p class="institution">I served as a reviewer for the following journals and conferences:</p>
+                    <ul class="review-list">
+                        <li><a href="https://epubs.siam.org/journal/sjmael">SIAM Journal on Matrix Analysis and Applications (SIMAX)</a></li>
+                        <li><a href="https://epubs.siam.org/journal/sjope8">SIAM Journal on Optimization (SIOPT)</a></li>
+                        <li><a href="https://link.springer.com/journal/10208">Foundations of Computational Mathematics (FOCM)</a></li>
+                        <li><a href="https://link.springer.com/journal/10543">BIT Numerical Mathematics</a></li>
+                        <li><a href="https://journals.uwyo.edu/index.php/ela">Electronic Journal of Linear Algebra (ELA)</a></li>
+                        <li><a href="https://link.springer.com/journal/10915">Journal of Scientific Computing</a></li>
+                        <li><a href="https://link.springer.com/journal/11075">Numerical Algorithms</a></li>
+                        <li><a href="https://link.springer.com/journal/10589">Computational Optimization and Applications (COAP)</a></li>
+                        <li><a href="https://link.springer.com/journal/41884">Information Geometry</a></li>
+                        <li><a href="https://www.sciencedirect.com/journal/journal-of-mathematical-analysis-and-applications">Journal of Mathematical Analysis and Applications</a></li>
+                        <li><a href="https://neurips.cc/">Advances in Neural Information Processing Systems (NeurIPS)</a></li>
+                        <li><a href="https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=78">IEEE Transactions on Signal Processing</a></li>
+                    </ul>
+                </div>
+            </div>
         </section>
 
         <section id="awards" class="page" hidden>
-            <h2>Grants</h2>
-            <ul>
-                <li> 2023-2027 - PhD Research Fellow (Aspirant), Fonds de la Recherche Scientifique - F.R.S.-FNRS.</li>
-                <li> 2022 - MIT-Belgium Program Scholarship - Granted by International Lhoist Berghmans Innovation Chair. </li>
-            </ul>
-
+            <div class="cv-grants">
+                <div>
+                    <h2>Academic CV</h2>
+                    <ol class="cv-list">
+                        <li>
+                            <div class="cv-entry">
+                                <span class="cv-period">2023 - 2027</span>
+                                <strong>PhD Research Fellow (Aspirant)</strong>
+                                <span>UCLouvain · Fonds de la Recherche Scientifique - F.R.S.-FNRS</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="cv-entry">
+                                <span class="cv-period">October 2023 - February 2024</span>
+                                <strong>Visiting PhD Student</strong>
+                                <span>University of California, Santa Barbara (UCSB) · Santa Barbara, CA</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="cv-entry">
+                                <span class="cv-period">2021 - 2023</span>
+                                <strong>Master in Mathematical Engineering</strong>
+                                <span>UCLouvain · Summa cum laude, with the jury congratulations</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="cv-entry">
+                                <span class="cv-period">July and August 2022</span>
+                                <strong>Visiting Master's Student</strong>
+                                <span>Massachusetts Institute of Technology (MIT) · Cambridge, MA</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="cv-entry">
+                                <span class="cv-period">2018 - 2021</span>
+                                <strong>Bachelor in Mathematical and Mechanical Engineering</strong>
+                                <span>UCLouvain · Magna cum laude</span>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+                <div>
+                    <h2>Grants</h2>
+                    <ul class="grant-list">
+                        <li>
+                            <div class="grant-entry">
+                                <span class="grant-period">2023 - 2027</span>
+                                <strong>PhD Research Fellow (Aspirant)</strong>
+                                <span>Fonds de la Recherche Scientifique - F.R.S.-FNRS</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="grant-entry">
+                                <span class="grant-period">2022</span>
+                                <strong>MIT-Belgium Program Scholarship</strong>
+                                <span>International Lhoist Berghmans Innovation Chair</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
         </section>
 
         <section id="contact" class="page" hidden>
